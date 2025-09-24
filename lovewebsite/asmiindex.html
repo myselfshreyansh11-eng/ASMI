@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: lavenderblush;
+      overflow-x: hidden;
+    }
+    .page {
+      display: none;
+      text-align: center;
+      min-height: 100vh;
+      padding: 30px;
+    }
+    .active { display: block; }
+
+    h1 {
+      font-size: 2.5em;
+      color: #6a0dad;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.2em;
+      color: #333;
+      max-width: 800px;
+      margin: 0 auto 20px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+    .yes {
+      background: #6a0dad;
+      color: white;
+    }
+    .no {
+      background: crimson;
+      color: white;
+      position: absolute;
+    }
+    .panda {
+      width: 200px;
+      margin: 20px auto;
+      display: block;
+    }
+    .collage {
+      width: 70%;
+      max-width: 700px;
+      margin: 30px auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      display: block;
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      font-size: 2.5em;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .burst { transform: scale(0); }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 20px;
+      animation: floatUp 4s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+  <h1>Hey my love 💕</h1>
+  <p>I got some surprises for you ready but first...  
+     Will you forgive me for the things I have done?? 🥺</p>
+
+  <img src="panda1.png" alt="Panda with Flowers" class="panda">
+
+  <button class="btn yes" onclick="nextPage()">Yes, Shruzz I love you ❤️</button>
+  <button class="btn no" id="noBtn">NO, stupid ❌</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+  <h1>Thank you, my love 💖</h1>
+  <p>Our unforgettable memories unimaginable moments and magnificient turmoil made us what we are today a syncronized couple laugh together,sync together,love together unforgettable memories that we shared was epic and we will be making more tremendous memories in life , i acknowledge that sometimes u get hurt because of me because of my silly things because of my silly humor or silly mistakes well whatever we call it .. our love takes different routes everyday we fight through challenges we conquer them go pass them and remain a condor magnanimous couple which is the best part of us i know sometimes some mishappening happens but the acknowledgment of each other that we have make us pass every misunderstanding with love you magnanimous nature make me feel obligated to you the way u forget my every mistake make my life better is numerous ways, your love your words , your smiles Cherishes my soul asmuu.. i truly love youu love you soo much .. Happy 2 months asmuu <3 </p>
+
+  <img src="panda2.png" alt="Panda with Rose" class="panda">
+  <img src="collage.jpg" alt="Our Collage" class="collage">
+
+  <!-- Balloons -->
+  <div id="balloonContainer"></div>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+  <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Page switch + start music
+  function nextPage() {
+    document.getElementById('page1').classList.remove('active');
+    document.getElementById('page2').classList.add('active');
+
+    const music = document.getElementById("bgMusic");
+    music.play().catch(() => {
+      alert("Click anywhere to start music 🎵");
+    });
+  }
+
+  // Runaway NO button
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  // Balloons 🎈
+  function createBalloons() {
+    const container = document.getElementById("balloonContainer");
+    for (let i = 0; i < 25; i++) {
+      const balloon = document.createElement("div");
+      balloon.innerHTML = "🎈";
+      balloon.classList.add("balloon");
+      balloon.style.left = Math.random() * (window.innerWidth - 80) + "px";
+      balloon.style.top = Math.random() * (window.innerHeight - 200) + "px";
+      balloon.addEventListener("click", () => balloon.classList.add("burst"));
+      container.appendChild(balloon);
+    }
+  }
+  createBalloons();
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = "100%";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+  setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
